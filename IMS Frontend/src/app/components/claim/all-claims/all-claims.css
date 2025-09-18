@@ -1,0 +1,49 @@
+h2{
+  color: #0a4275;
+}
+
+.policy-btn {
+  background-color: #0a4275; 
+  color: white;
+  border: none;
+}
+
+.policy-btn:hover {
+  background-color: #3b5998; 
+}
+
+.customer-btn {
+  background-color: #3b5998; 
+  color: white;
+  border: none;
+}
+
+.customer-btn:hover {
+  background-color: #0a4275; 
+}
+
+.claim-btn{
+  background-color: #3b5998; 
+  color: white;
+  border: none;
+}
+
+.claim-btn:hover {
+  background-color: #0a4275; 
+}
+
+.custom-table {
+  border-radius: 10px;         
+  overflow: hidden;           
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.custom-table th {
+  background-color: #0a4275;
+  color: #fff;
+}
+
+
+
+
+/* #0a4275 */
+/* #3b5998 */

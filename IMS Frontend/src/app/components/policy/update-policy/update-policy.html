@@ -1,0 +1,106 @@
+<div *ngIf="isLoggedIn(); else loginMessage">
+  <div class="container" style="max-width: 600px;">
+    <div class="mb-3">
+      <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+        ← Back
+      </a>
+    </div>
+
+    <div class="card shadow-lg p-4">
+      <h2 class="text-center mb-4">Update Policy</h2>
+
+      <!-- Enter Policy ID -->
+      <div class="row mb-3">
+        <div class="col-md-8">
+          <input disabled type="number" class="form-control" placeholder="Enter Policy ID"
+                 [(ngModel)]="policyId" name="policyId" />
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-primary w-100" (click)="loadPolicy()">Load Policy</button>
+        </div>
+      </div>
+
+      <!-- Error / Success Messages -->
+      @if(errorMessage){
+        <div class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if(successMessage){
+        <div class="alert alert-success">
+          {{ successMessage }}
+        </div>
+      }
+
+      <!-- Policy Form -->
+      <form *ngIf="policy" (ngSubmit)="onSubmit(policyForm)" #policyForm="ngForm" class="row g-3">
+
+        <!-- Policy Name -->
+        <div class="col-md-6">
+          <label for="title" class="form-label">Policy Name</label>
+          <input id="title" type="text" class="form-control"
+                 [(ngModel)]="policy.policyName" name="title"
+                 required minlength="3" #title="ngModel" />
+          <div *ngIf="title.invalid && (title.dirty || title.touched)" class="text-danger small">
+            <div *ngIf="title.errors?.['required']">Policy Name is required.</div>
+            <div *ngIf="title.errors?.['minlength']">Must be at least 3 characters.</div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="col-12">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" class="form-control" rows="3"
+                    [(ngModel)]="policy.coverageDetails" name="description"
+                    required minlength="10" #description="ngModel"></textarea>
+          <div *ngIf="description.invalid && (description.dirty || description.touched)" class="text-danger small">
+            <div *ngIf="description.errors?.['required']">Description is required.</div>
+            <div *ngIf="description.errors?.['minlength']">Must be at least 10 characters.</div>
+          </div>
+        </div>
+
+        <!-- Premium -->
+        <div class="col-md-6">
+          <label for="premium" class="form-label">Premium</label>
+          <input id="premium" type="number" class="form-control"
+                 [(ngModel)]="policy.premiumAmount" name="premium"
+                 required min="1" #premium="ngModel" />
+          <div *ngIf="premium.invalid && (premium.dirty || premium.touched)" class="text-danger small">
+            <div *ngIf="premium.errors?.['required']">Premium is required.</div>
+            <div *ngIf="premium.errors?.['min']">Premium must be greater than 0.</div>
+          </div>
+        </div>
+
+        <!-- Duration -->
+        <div class="col-md-6">
+          <label for="duration" class="form-label">Duration (Years)</label>
+          <input id="duration" type="number" class="form-control"
+                 [(ngModel)]="policy.validityPeriod" name="duration"
+                 required min="1" #duration="ngModel" />
+          <div *ngIf="duration.invalid && (duration.dirty || duration.touched)" class="text-danger small">
+            <div *ngIf="duration.errors?.['required']">Duration is required.</div>
+            <div *ngIf="duration.errors?.['min']">Must be at least 1 year.</div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-12 d-grid">
+          <button type="submit" class="btn btn-success btn-lg"
+                  [disabled]="policyForm.invalid">
+            Update Policy
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login as Agent!!
+    </div>
+  </div>
+</ng-template>

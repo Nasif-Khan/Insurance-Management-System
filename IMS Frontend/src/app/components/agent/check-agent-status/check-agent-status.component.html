@@ -1,0 +1,13 @@
+<div class="container mt-5">
+  <div class="text-center">
+    <h1 class="mb-4 text-primary">Agent Component Working!</h1>
+    
+    <button class="btn btn-primary btn-lg mb-3" (click)="handlebtn()">
+      Check Agent API Status
+    </button>
+    
+    <div *ngIf="message" class="alert alert-info mt-3">
+      {{ message }}
+    </div>
+  </div>
+</div>

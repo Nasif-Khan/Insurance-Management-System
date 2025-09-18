@@ -1,0 +1,75 @@
+2025-08-16T13:35:47.740+05:30  INFO 16612 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 16612 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:35:47.741+05:30 DEBUG 16612 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:35:47.742+05:30  INFO 16612 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:35:50.433+05:30  INFO 16612 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:35:50.434+05:30  INFO 16612 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:35:50.435+05:30  INFO 16612 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-08-16T13:35:50.508+05:30  INFO 16612 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.4 seconds (process running for 5.205)
+2025-08-16T13:35:50.605+05:30 DEBUG 16612 --- [customer-management] [main] c.i.C.controller.CustomerController      : Health check endpoint called
+2025-08-16T13:36:01.026+05:30  INFO 17824 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 17824 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:36:01.029+05:30 DEBUG 17824 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:36:01.030+05:30  INFO 17824 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:36:03.359+05:30  INFO 17824 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:36:03.359+05:30  INFO 17824 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:36:03.362+05:30  INFO 17824 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2025-08-16T13:36:03.416+05:30  INFO 17824 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 2.926 seconds (process running for 4.344)
+2025-08-16T13:36:12.359+05:30  INFO 19844 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 19844 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:36:12.361+05:30 DEBUG 19844 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:36:12.362+05:30  INFO 19844 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:36:14.807+05:30  INFO 19844 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:36:14.808+05:30  INFO 19844 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:36:14.810+05:30  INFO 19844 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2025-08-16T13:36:14.869+05:30  INFO 19844 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.07 seconds (process running for 4.475)
+2025-08-16T13:36:15.070+05:30  INFO 19844 --- [customer-management] [main] c.i.C.controller.CustomerController      : Customer 1 created successfully
+2025-08-16T13:36:23.096+05:30  INFO 440 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 440 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:36:23.099+05:30 DEBUG 440 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:36:23.100+05:30  INFO 440 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:36:25.520+05:30  INFO 440 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:36:25.520+05:30  INFO 440 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:36:25.521+05:30  INFO 440 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-08-16T13:36:25.582+05:30  INFO 440 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.013 seconds (process running for 4.428)
+2025-08-16T13:36:25.795+05:30  WARN 440 --- [customer-management] [main] c.i.C.controller.CustomerController      : Customer creation failed - Email john@example.com already exists
+2025-08-16T13:36:34.665+05:30  INFO 13972 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 13972 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:36:34.666+05:30 DEBUG 13972 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:36:34.667+05:30  INFO 13972 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:36:37.112+05:30  INFO 13972 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:36:37.112+05:30  INFO 13972 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:36:37.113+05:30  INFO 13972 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-08-16T13:36:37.172+05:30  INFO 13972 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.057 seconds (process running for 4.51)
+2025-08-16T13:36:46.606+05:30  INFO 10152 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 10152 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:36:46.607+05:30 DEBUG 10152 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:36:46.609+05:30  INFO 10152 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:36:49.031+05:30  INFO 10152 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:36:49.031+05:30  INFO 10152 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:36:49.032+05:30  INFO 10152 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-08-16T13:36:49.093+05:30  INFO 10152 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.012 seconds (process running for 4.432)
+2025-08-16T13:36:49.213+05:30  WARN 10152 --- [customer-management] [main] c.i.C.controller.CustomerController      : Customer 1 not found
+2025-08-16T13:36:58.155+05:30  INFO 16580 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 16580 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:36:58.156+05:30 DEBUG 16580 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:36:58.157+05:30  INFO 16580 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:37:00.521+05:30  INFO 16580 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:37:00.522+05:30  INFO 16580 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:37:00.523+05:30  INFO 16580 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-08-16T13:37:00.574+05:30  INFO 16580 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 2.943 seconds (process running for 4.355)
+2025-08-16T13:37:00.707+05:30  INFO 16580 --- [customer-management] [main] c.i.C.controller.CustomerController      : Customer 1 deleted successfully
+2025-08-16T13:37:17.162+05:30  INFO 16944 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 16944 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:37:17.164+05:30 DEBUG 16944 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:37:17.165+05:30  INFO 16944 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:37:19.859+05:30  INFO 16944 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:37:19.859+05:30  INFO 16944 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:37:19.860+05:30  INFO 16944 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-08-16T13:37:19.917+05:30  INFO 16944 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.332 seconds (process running for 4.759)
+2025-08-16T13:37:43.011+05:30  INFO 5780 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 5780 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:37:43.012+05:30 DEBUG 5780 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:37:43.013+05:30  INFO 5780 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:37:45.631+05:30  INFO 5780 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:37:45.631+05:30  INFO 5780 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:37:45.633+05:30  INFO 5780 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2025-08-16T13:37:45.702+05:30  INFO 5780 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.261 seconds (process running for 4.759)
+2025-08-16T13:37:52.108+05:30  INFO 7752 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Starting CustomerControllerTest using Java 24.0.1 with PID 7752 (started by AKHIL TOMAR in E:\ojava\IDE\IDE\Micro\IMS Micro\Insurance-Management-System-Using-Microservices-Architecture\CustomerManagement)
+2025-08-16T13:37:52.110+05:30 DEBUG 7752 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-16T13:37:52.110+05:30  INFO 7752 --- [customer-management] [main] c.i.C.CustomerControllerTest             : No active profile set, falling back to 1 default profile: "default"
+2025-08-16T13:37:54.689+05:30  INFO 7752 --- [customer-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-08-16T13:37:54.691+05:30  INFO 7752 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-08-16T13:37:54.692+05:30  INFO 7752 --- [customer-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-08-16T13:37:54.746+05:30  INFO 7752 --- [customer-management] [main] c.i.C.CustomerControllerTest             : Started CustomerControllerTest in 3.266 seconds (process running for 4.724)

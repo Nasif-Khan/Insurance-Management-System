@@ -1,0 +1,60 @@
+<div class="container mt-5" >
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white text-center rounded-top">
+          <h4 class="mb-0">Create New Agent</h4>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="agentForm" (ngSubmit)="addAgent()">
+            
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label fw-bold">Agent Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                formControlName="name"
+                placeholder="Enter agent name"
+                (input)="clearError()"
+              />
+              <small class="text-danger" *ngIf="agentForm.get('name')?.invalid && agentForm.get('name')?.touched">
+                * Name is required
+              </small>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="mb-3">
+              <label for="contactInfo" class="form-label fw-bold">Contact Info (Email)</label>
+              <input
+                type="email"
+                class="form-control"
+                id="contactInfo"
+                formControlName="contactInfo"
+                placeholder="Enter agent email"
+                (input)="clearError()"
+              />
+              <small class="text-danger" *ngIf="agentForm.get('contactInfo')?.invalid && agentForm.get('contactInfo')?.touched">
+                * Valid email is required
+              </small>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success btn-lg" [disabled]="agentForm.invalid">
+                <i class="bi bi-person-plus-fill me-2"></i> Create Agent
+              </button>
+            </div>
+
+            <!-- Error Message -->
+            <div *ngIf="message" class="alert alert-danger mt-3 text-center" role="alert">
+              {{ message }}
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

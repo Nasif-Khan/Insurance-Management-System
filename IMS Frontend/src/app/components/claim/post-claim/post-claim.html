@@ -1,0 +1,178 @@
+<h2 class="text-center">File a Claim</h2>
+
+
+<!-- 2 Column Layout -->
+<div class="container">
+  <div class="row">
+    
+    <div class="col-md-6">
+      <form #claimForm="ngForm" (ngSubmit)="fileClaim(claimForm)" class="p-4 border rounded shadow-lg bg-light">
+
+        <div class="mb-3">
+          <label for="customerId" class="form-label fw-semibold">Customer ID</label>
+          <input disabled type="number" class="form-control" id="customerId" [(ngModel)]="claim.customerId" name="customerId" placeholder="Enter Customer ID" required #customerId="ngModel">
+          @if(customerId.invalid && customerId.touched){
+            <div class="text-danger small">
+              Customer ID is required.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="policyId" class="form-label fw-semibold">Policy ID</label>
+          <input disabled type="number" class="form-control" id="policyId" [(ngModel)]="claim.policyId" name="policyId" placeholder="Enter Policy ID" required #policyId="ngModel">
+          @if(policyId.invalid && policyId.touched){
+            <div class="text-danger small">
+              Policy ID is required.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="claimAmount" class="form-label fw-semibold">Claim Amount</label>
+          <input type="number" class="form-control" id="claimAmount" [(ngModel)]="claim.claimAmount" name="claimAmount" placeholder="Enter Claim Amount" required #claimAmount="ngModel">
+          @if(claimAmount.invalid && claimAmount.touched){
+            <div class="text-danger small">
+              Claim amount is required and must be greater than 0.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label fw-semibold">Description</label>
+          <input type="text" class="form-control" id="description" [(ngModel)]="claim.description" name="description" placeholder="Enter Claim Description" required minlength="10" #description="ngModel">
+          @if(description.invalid && description.touched){
+            <div class="text-danger small">
+              Description is required (minimum 10 characters).
+            </div>
+          }
+        </div>
+
+        <button class="btn claim-btn w-100 py-2" [disabled]="claimForm.invalid">File Claim</button>
+      </form>
+    </div>
+
+    
+    <div class="col-md-6 d-flex flex-column justify-content-start">
+      @if(successMessage){
+        <div class="alert alert-success text-center w-50 mx-auto" role="alert">
+          {{ successMessage }}
+        </div>
+            <!-- <h3 class="text-center">Claim Details</h3> -->
+            <div  class="card mx-auto my-4 w-75">
+                <div class="card-header bg-primary text-white">
+                    Claim Details
+                </div>
+                <div class="card-body">
+                    <div class="d-flex mb-2">
+                        <div class="fw-bold me-3" style="width: 120px;">Claim ID:</div>
+                        <div>{{ filedClaim.claimId }}</div>
+                    </div>
+                    <div class="d-flex mb-2">
+                      <div class="fw-bold me-3" style="width: 120px;">Policy ID:</div>
+                      <div>{{ filedClaim.policyId }}</div>
+                    </div>
+                    <div class="d-flex mb-2">
+                      <div class="fw-bold me-3" style="width: 120px;">Policy Name:</div>
+                      <div>{{ pName }}</div>
+                    </div>
+
+                    <div class="d-flex mb-2">
+                      <div class="fw-bold me-3" style="width: 120px;">Customer ID:</div>
+                      <div>{{ filedClaim.customerId }}</div>
+                    </div>
+                    <div class="d-flex mb-2">
+                      <div class="fw-bold me-3" style="width: 120px;">Customer Name:</div>
+                      <div>{{ cName }}</div>
+                    </div>
+
+                    <div class="d-flex mb-2">
+                        <div class="fw-bold me-3" style="width: 120px;">Claim Amount:</div>
+                        <div> &#8377; {{ filedClaim.claimAmount }}</div>
+                    </div>
+                    <div class="d-flex mb-2">
+                        <div class="fw-bold me-3" style="width: 120px;">Description:</div>
+                        <div>{{ filedClaim.description | uppercase }}</div>
+                    </div>
+                    <div class="d-flex mb-2">
+                        <div class="fw-bold me-3" style="width: 120px;">Status:</div>
+                        <div>
+                            <span class="badge ms-1 px-2 bg-secondary">
+                            {{ filedClaim.status }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      }
+      @if(errorMessage){
+        <div class="alert alert-danger text-center w-50 mx-auto" role="alert">
+          {{ errorMessage }}
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Center Form -->
+<!-- <form form #claimForm="ngForm" (ngSubmit)="fileClaim(claimForm)" class="w-50 mx-auto my-4 p-4 border rounded">
+  
+
+  <div class="mb-3">
+    <label for="customerId" class="form-label">Customer ID</label>
+    <input type="number" class="form-control" id="customerId" [(ngModel)]="claim.customerId" name="customerId" placeholder="Enter Customer ID"  required #customerId="ngModel">
+    @if (customerId.invalid && customerId.touched) {
+    <div class="text-danger small">
+      Customer ID is required.
+    </div>
+  }
+  </div>
+
+  <div class="mb-3">
+    <label for="policyId" class="form-label">Policy ID</label>
+    <input type="number" class="form-control" id="policyId" [(ngModel)]="claim.policyId" name="policyId" placeholder="Enter Policy ID" required #policyId="ngModel">
+    @if (policyId.invalid && policyId.touched) {
+    <div class="text-danger small">
+      Policy ID is required.
+    </div>
+  }
+  </div>
+
+  <div class="mb-3">
+    <label for="claimAmount" class="form-label">Claim Amount</label>
+    <input type="number" class="form-control" id="claimAmount" [(ngModel)]="claim.claimAmount" name="claimAmount" placeholder="Enter Claim Amount" required #claimAmount="ngModel">
+    @if (claimAmount.invalid && claimAmount.touched) {
+    <div class="text-danger small">
+      Claim amount is required and must be greater than 0.
+    </div>
+  }
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+    <input type="text" class="form-control" id="description" [(ngModel)]="claim.description" name="description" placeholder="Enter Claim Description" required minlength="10" #description="ngModel">
+    @if (description.invalid && description.touched) {
+    <div class="text-danger small">
+      Description is required (minimum 10 characters).
+    </div>
+  }
+  </div>
+
+  <button class="btn btn-primary" [disabled]="claimForm.invalid">File Claim</button>
+
+
+  @if(successMessage){
+    <div class="alert alert-success text-center w-50 mx-auto" role="alert">
+      {{ successMessage }}
+      <p>Your claim ID is: {{ claimId }}</p>
+    </div>
+  }
+
+
+  @if(errorMessage){
+    <div class="alert alert-danger text-center w-50 mx-auto" role="alert">
+      {{ errorMessage }}
+    </div>
+  }
+</form> -->
+

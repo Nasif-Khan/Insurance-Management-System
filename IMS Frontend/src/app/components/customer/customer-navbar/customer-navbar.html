@@ -1,0 +1,64 @@
+<nav class="container navbar navbar-expand-lg navbar-dark mb-4 shadow-sm" style="background-color: #0a4275;">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4">Customer Management</a>
+
+    <!-- Toggler -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavCustomers"
+      aria-controls="navbarNavCustomers"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarNavCustomers">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="get-all-customers" routerLinkActive="active">
+            All Customers
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="add-customer" routerLinkActive="active">Add Customer</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="delete-customer" routerLinkActive="active">Delete Customer</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="update-customer" routerLinkActive="active">Update Customer</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/policies/buy-policy" routerLinkActive="active">Buy Policy</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/claims/file-claim" routerLinkActive="active">File Claim</a>
+        </li>
+
+        <!-- <li class="nav-item">
+          <a class="nav-link" routerLink="get-notification" routerLinkActive="active">Get Notifications</a>
+        </li> -->
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="get-customer-by-id" routerLinkActive="active">Customer By ID</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Router outlet -->
+<!-- <router-outlet></router-outlet> -->

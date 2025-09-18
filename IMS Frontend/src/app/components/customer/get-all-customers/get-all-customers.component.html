@@ -1,0 +1,45 @@
+<div class="container my-5">
+  <div class="d-flex justify-content-center mb-4">
+    <button class="btn btn-primary btn-lg" (click)="loadCustomers()">
+      Load Customers
+    </button>
+  </div>
+
+  <!-- Response Message -->
+  <div *ngIf="responseMessage" class="text-center mb-4">
+    <div 
+      class="alert" 
+      [ngClass]="{'alert-success': !isError, 'alert-danger': isError}">
+      {{ responseMessage }}
+    </div>
+  </div>
+
+  <!-- Customer Table -->
+  <div *ngIf="customers && customers.length > 0" class="table-responsive">
+    <h3 class="mb-3 text-center">Customer List</h3>
+    <table class="table table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Phone</th>
+          <th scope="col">Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of customers" (click)="goToCustomer(customer.customerId)" style="cursor: pointer;">
+          <td>{{ customer.customerId }}</td>
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.phone }}</td>
+          <td>{{ customer.address }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="customers && customers.length === 0" class="text-center text-muted">
+    No customers found.
+  </div>
+</div>

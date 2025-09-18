@@ -1,0 +1,45 @@
+/* Heading */
+h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #b45309; /* dark amber/orange */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Input fields */
+input[type="number"],
+input[type="text"] {
+  display: block;
+  margin: 8px auto;
+  padding: 12px;
+  width: 260px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  border-color: #f97316; /* bright orange */
+  box-shadow: 0 0 5px rgba(249, 115, 22, 0.4);
+  outline: none;
+}
+
+/* Button */
+button {
+  display: block;
+  margin: 14px auto;
+  padding: 12px 20px;
+  background-color: #f97316; /* orange */
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #b45309; /* darker orange */
+}

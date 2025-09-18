@@ -1,0 +1,56 @@
+.bg-custom-blue {
+  background-color: #3b5998 !important; /* Example bluish shade */
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #e3f2fd !important; /* Light bluish text */
+}
+
+.navbar-dark .navbar-brand {
+  color: #ffffff !important; /* Keep brand white */
+}
+
+.bg-custom-blue {
+  background-color: #3b5998 !important; /* Same bluish shade as navbar/buttons */
+}
+
+footer a.hover-link:hover {
+  color: #e3f2fd !important; /* Light hover effect */
+  text-decoration: underline;
+}
+
+footer h5 {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+footer i {
+  transition: transform 0.3s;
+}
+
+footer i:hover {
+  transform: scale(1.2);
+  color: #e3f2fd;
+}
+
+footer .row > div {
+  transition: transform 0.3s;
+}
+
+footer .row > div:hover {
+  transform: translateY(-5px);
+}
+
+footer a.fs-5 {
+  transition: transform 0.3s, color 0.3s;
+}
+
+footer a.fs-5:hover {
+  transform: scale(1.2);
+  color: #e3f2fd; /* light blue on hover */
+}
+
+li{
+  list-style: none;
+}

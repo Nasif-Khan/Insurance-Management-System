@@ -1,0 +1,68 @@
+<div class="justify-content-center align-items-center vh-100">
+  <div class="container" style="max-width: 600px;">
+    <div class="mb-3">
+      <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+        ← Back
+      </a>
+    </div>
+
+    <h2>Buy Policy</h2>
+
+    <form (ngSubmit)="buyPolicy(buyForm)" #buyForm="ngForm" class="mt-3">
+      
+      <div class="mb-3">
+        <label for="customerId" class="form-label">Select Customer</label>
+        <select disabled id="customerId" class="form-select"
+                [(ngModel)]="customerId" name="customerId" required>
+          <option [ngValue]="null" disabled>Select a customer</option>
+          <option *ngFor="let customer of customers" 
+                  [ngValue]="customer.customerId">
+            {{ customer.name }} ({{ customer.customerId }})
+          </option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="policyId" class="form-label">Select Policy</label>
+        <select id="policyId" class="form-select"
+                [(ngModel)]="policyId" name="policyId" required>
+          <option [ngValue]="null" disabled selected>Select a policy</option>
+          <option *ngFor="let policy of policies" [ngValue]="policy.policyId">
+            {{ policy.policyId }} - {{ policy.policyName }}
+          </option>
+        </select>
+      </div>
+      
+      <!-- <div class="mb-3">
+        <label for="customerId" class="form-label">Select Customer</label>
+        <select id="customerId" class="form-select"
+                [(ngModel)]="customerId" name="customerId" required>
+          <option [ngValue]="null" disabled selected>Select a customer</option>
+          <option *ngFor="let customer of customers" [ngValue]="customer.customerId">
+            {{ customer.customerId }} - {{ customer.name }}
+          </option>
+        </select>
+      </div> -->
+
+
+
+      <button type="submit" class="btn btn-primary" [disabled]="buyForm.invalid">
+        Buy Policy
+      </button>
+    </form>
+
+   
+    @if(purchasedPolicy) {
+      <div class="alert alert-success mt-3">
+        Policy <strong>{{ purchasedPolicy.policyName }}</strong> purchased successfully!
+      </div>
+    }
+
+  
+    @if(errorMessage) {
+      <div class="alert alert-danger mt-3">
+        {{ errorMessage }}
+      </div>
+    }
+  </div>
+</div>

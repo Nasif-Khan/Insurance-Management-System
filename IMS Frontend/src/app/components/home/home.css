@@ -1,0 +1,25 @@
+.bg-custom-blue {
+  background-color: #3b5998 !important; /* Example bluish shade */
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #e3f2fd !important; /* Light bluish text */
+}
+
+.navbar-dark .navbar-brand {
+  color: #ffffff !important; /* Keep brand white */
+}
+
+.card{
+  background-color: #a2b8f3;
+  border: 2px solid #3b5998;
+  border-radius: 0.50rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* Hover effect */
+}
+
+.card:hover {
+  transition: all 0.3s ease;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

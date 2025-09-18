@@ -1,0 +1,29 @@
+<div class="container mt-3">
+    <div class="mb-3">
+        <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+            ← Back
+        </a>
+    </div>
+    <h2 class="text-center my-3">Assigned Agents</h2>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Agent Id</th>
+                <th>Agent Name</th>
+                <th>Contact Info</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (agent of agents; track agent.agentId) {
+            <tr>
+                <td>{{ agent.agentId }}</td>
+                <td>{{ agent.name }}</td>
+                <td>
+                    <div>Email: {{ agent.contactInfo }}</div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,103 @@
+<div *ngIf="isLoggedIn(); else loginMessage">
+  <h2 class="text-center mb-4">Update Claim Status</h2>
+
+<div class="container">
+  <div class="row">
+
+    <!-- Form Column -->
+    <div class="col-md-6">
+      <form (ngSubmit)="updateClaimStatus(claimForm)" class="p-4 border rounded bg-light shadow-sm" #claimForm="ngForm">
+        <div class="mb-3">
+
+          <label for="agentId" class="form-label">Agent ID</label>
+          <!-- <input disabled type="number" class="form-control" id="agentId" [(ngModel)]="updateAgentClaim.agentId" name="agentId" placeholder="Enter Agent ID" required #agentId="ngModel"> -->
+          <input disabled type="number" class="form-control" id="agentId" [(ngModel)]="updateClaim.agentId" name="agentId" placeholder="Enter Agent ID" required #agentId="ngModel">
+
+          @if(agentId.invalid && agentId.touched){
+            <div class="text-danger small">
+              Agent ID is required.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+
+          <label for="claimId" class="form-label">Claim ID</label>
+          <!-- <input disabled type="number" class="form-control" id="claimId" [(ngModel)]="updateAgentClaim.claimId" name="claimId" placeholder="Enter Claim ID" required #claimId="ngModel"> -->
+          <input disabled type="number" class="form-control" id="claimId" [(ngModel)]="updateClaim.claimId" name="claimId" placeholder="Enter Claim ID" required #claimId="ngModel">
+
+          @if(claimId.invalid && claimId.touched){
+            <div class="text-danger small">
+              Claim ID is required.
+            </div>
+          }
+        </div>
+
+
+
+        <!-- <button [disabled]="!updateAgentClaim.agentId || !updateAgentClaim.claimId" type="button" class="btn btn-primary mb-3" (click)="getClaim(updateAgentClaim.claimId)">Get Status</button> -->
+        <button [disabled]="!updateClaim.agentId || !updateClaim.claimId" type="button" class="btn btn-primary mb-3" (click)="getClaim(updateClaim.claimId)">Get Status</button>
+
+        <div class="mb-3">
+          <label for="claimStatusSelect" class="form-label fw-semibold">Claim Status</label>
+          <!-- <select [disabled]="!claimDetails" class="form-select" name="claimStatusSelect" [(ngModel)]="updateClaim.status"> -->
+          <select [disabled]="!isSubmitted || isButtonDisabled" class="form-select" name="claimStatusSelect" [(ngModel)]="updateClaim.status">
+            <option value="" disabled selected>Select Status</option>
+            <option value="FILED">FILED</option>
+              <option value="UNDER_REVIEW">UNDER REVIEW</option>
+              <option value="APPROVED">APPROVED</option>
+              <option value="REJECTED">REJECTED</option>
+          </select>
+        </div>
+
+        <button [disabled]="!isSubmitted || isButtonDisabled || !updateClaim.status"  type="submit" class="btn btn-success w-100">Update Claim</button>
+        <!-- <button [disabled]="!claimDetails" type="submit" class="btn btn-success mt-2">Update Claim</button> -->
+        @if(successMessage) {
+            <p class="text-success">{{ successMessage }}</p>
+        }
+  
+        @if(errorMessage) {
+            <p class="text-danger">{{ errorMessage }}</p>
+        }
+      </form>
+    </div>
+
+    <!-- Claim Details Column -->
+    <div class="col-md-6">
+    @if(claimDetails) {
+        <div class="card shadow-sm">
+        <div class="card-header claim-btn text-white">
+            <h5 class="mb-0">Claim Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-2"><strong>Claim ID:</strong> {{ claimDetails.claimId }}</div>
+            <!-- <div class="mb-2"><strong>Customer ID:</strong> {{ claimDetails.customerId }} <span>{{customerName}}</span></div>
+            <div class="mb-2"><strong>Policy ID:</strong> {{ claimDetails.policyId }} <span>{{policyName}}</span></div> -->
+            <div class="mb-2">
+              <strong>Customer ID:</strong> {{ claimDetails.customerId }} <br>
+              <strong>Customer Name:</strong> {{ customerName }}
+            </div>
+
+            <div class="mb-2">
+              <strong>Policy ID:</strong> {{ claimDetails.policyId }} <br>
+              <strong>Policy Name:</strong> {{ policyName }}
+            </div>
+
+
+            <div class="mb-2"><strong>Claim Amount:</strong> ₹{{ claimDetails.claimAmount }}</div>
+            <div class="mb-2"><strong>Description:</strong> {{ claimDetails.description }}</div>
+            <div class="mb-2"><strong>Status:</strong> <span class="badge text-dark" [ngClass]="getBadgeClass(claimDetails.status)">{{ claimDetails.status }}</span></div>
+        </div>
+        </div>
+    }
+    </div>
+  </div>
+</div>
+</div>
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login as Agent!!
+    </div>
+  </div>
+</ng-template>

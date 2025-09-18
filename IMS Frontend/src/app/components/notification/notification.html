@@ -1,0 +1,35 @@
+<div class="container">
+    <h2 class="text-center">Notifications</h2>
+
+    <div class="d-flex align-items-end gap-2 my-3 justify-content-center">
+    <div class="form-group mb-0">
+        <!-- <label for="claimId">Claim ID</label> -->
+        <input type="number" class="form-control" id="customerId" [(ngModel)]="customerId" style="width: 170px;" placeholder="Enter Customer ID">
+    </div>
+    <button class="btn btn-primary mb-1" (click)="getCustomerNotification(customerId!)">View Notifications</button>
+    </div>
+
+    @if(notifications && notifications.length > 0){
+        <table class="table table-bordered table-striped">
+            <thead class="table-primary">
+            <tr>
+                <th scope="col">Customer Id</th>
+                <th scope="col">Notification Id</th>
+                <th scope="col">Message</th>
+            </tr>
+            </thead>
+            <tbody>
+            @for (notification of notifications| paginate: { itemsPerPage: pageSize, currentPage: page }; track notification.notificationId) {
+                <tr>
+                    <td>{{ notification.customerId }}</td>
+                    <td>{{ notification.notificationId }}</td>
+                    <td>{{ notification.message }}</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+    <div class="d-flex justify-content-center mt-3">
+        <pagination-controls (pageChange)="page = $event"></pagination-controls>
+        </div>
+</div>

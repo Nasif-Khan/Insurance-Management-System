@@ -1,0 +1,123 @@
+<!-- <app-header></app-header> -->
+
+<!-- Home Content Start -->
+<main class="container my-5">
+
+  <!-- Hero Section -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">Welcome to Insurance Management System</h1>
+     <p id="typing-text" class="lead text-muted mb-4">{{typedText}}</p>
+    <!-- <a routerLink="/login" class="btn bg-custom-blue text-white btn-lg shadow-sm">Get Started</a> -->
+  </div>
+
+  <!-- Quick Access Cards -->
+  <div class="row g-4 mb-5">
+    <!-- Card 1: Customers -->
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Customers</h5>
+          <p class="card-text">View and manage all customers.</p>
+          <a routerLink="/customers" class="btn bg-custom-blue text-white">Go</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Policies -->
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Policies</h5>
+          <p class="card-text">Check policies and create new ones.</p>
+          <a routerLink="/policies" class="btn bg-custom-blue text-white">Go</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Claims -->
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Claims</h5>
+          <p class="card-text">File and process claims efficiently.</p>
+          <a routerLink="/claims" class="btn bg-custom-blue text-white">Go</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Agents -->
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Agents</h5>
+          <p class="card-text">Control the modules efficiently using agent.</p>
+          <a routerLink="/agents" class="btn bg-custom-blue text-white">Go</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section class="text-center mb-5">
+    <h2 class="fw-semibold mb-3">Why Choose IMS?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+          <i class="bi bi-speedometer2 fs-1 text-primary mb-3"></i>
+          <h5>Efficiency</h5>
+          <p class="small">Manage customers, policies, claims, and agents quickly from one dashboard.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+          <i class="bi bi-shield-lock fs-1 text-success mb-3"></i>
+          <h5>Security</h5>
+          <p class="small">Your data is safe with role-based authentication and secure access.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+          <i class="bi bi-people fs-1 text-info mb-3"></i>
+          <h5>User-Friendly</h5>
+          <p class="small">Designed for both customers and agents with an intuitive interface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5" id="stats">
+    <h2 class="text-center fw-semibold mb-4">System Snapshot</h2>
+    <div class="row text-center">
+      <div class="col-md-3">
+        <div class="card p-3 rounded shadow-sm">
+          <h3 class="fw-bold counter" data-target="120">0</h3>
+          <p class="small">Customers</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 rounded shadow-sm">
+          <h3 class="fw-bold counter" data-target="50">0</h3>
+          <p class="small">Agents</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 rounded shadow-sm">
+          <h3 class="fw-bold counter" data-target="200">0</h3>
+          <p class="small">Policies</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 rounded shadow-sm">
+          <h3 class="fw-bold counter" data-target="75">0</h3>
+          <p class="small">Claims</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+</main>
+<!-- Home Content End -->
+
+<app-footer></app-footer>

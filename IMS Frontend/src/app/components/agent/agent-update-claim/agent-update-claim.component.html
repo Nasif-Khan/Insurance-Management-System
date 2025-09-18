@@ -1,0 +1,62 @@
+<div class="container p-4" *ngIf="isLoggedIn(); else loginMessage">
+
+      <!-- Logged-in Agent Details -->
+
+      <div *ngIf="loggedInAgent" class="card shadow-sm border-0 mb-3">
+        <div class="card-header bg-primary text-white fw-bold">
+          Agent Details
+        </div>
+        <div class="card-body">
+          <p class="mb-2"><strong>Agent Id:</strong> {{loggedInAgent?.agentId}}</p>
+          <p class="mb-2"><strong>Name:</strong> {{ loggedInAgent?.name }}</p>
+          <p class="mb-2"><strong>Contact Info:</strong> {{ loggedInAgent?.contactInfo }}</p>
+          <p class="mb-0"><strong>Assigned Policies:</strong> {{ loggedInAgent?.assignedPolicies?.length || 0 }}</p>
+        </div>
+      </div>
+
+      <!-- Policies + Claims Section -->
+      <div *ngIf="loggedInAgent && loggedInAgent?.assignedPolicies?.length > 0">
+        <h5 class="fw-bold mb-3">Assigned Policies</h5>
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+          <div class="col" *ngFor="let p of selectedAgentPolicies">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <h6 class="card-title fw-bold">{{p.policyName}}</h6>
+                <p class="card-text text-muted">{{p.coverageDetails}}</p>
+                <p><strong>Premium:</strong> {{p.premiumAmount}}</p>
+                <p><strong>Validity:</strong> {{p.validityPeriod}} months</p>
+
+                <!-- Claims Section -->
+                <div *ngIf="p.claims?.length > 0">
+                  <h6 class="mt-3">Claims</h6>
+                  <ul class="list-group small">
+                    <li *ngFor="let c of p.claims" class="list-group-item d-flex justify-content-between">
+                      <span>
+                        <strong>ID:</strong> {{c.claimId}} | 
+                        <strong>Amount:</strong> ₹{{c.claimAmount}} | 
+                        <strong>Status:</strong> {{c.status}}
+                      </span>
+                      <button class="btn btn-sm btn-outline-primary" (click)="updateClaim(c.claimId)">
+                        <i class="bi bi-pencil-square"></i> Update Claim
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+
+                <div *ngIf="!p.claims || p.claims.length === 0" class="text-muted small mt-2">
+                  No claims found for this policy.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</div>
+
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login!!
+    </div>
+  </div>
+</ng-template>

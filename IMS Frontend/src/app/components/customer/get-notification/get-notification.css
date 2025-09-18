@@ -1,0 +1,85 @@
+/* Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Heading */
+h3 {
+  margin-bottom: 10px;
+  color: #0f766e; /* dark teal */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Input */
+input[type="number"] {
+  margin: 8px 0;
+  padding: 12px;
+  width: 260px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  border-color: #06b6d4; /* cyan */
+  box-shadow: 0 0 5px rgba(6, 182, 212, 0.4);
+  outline: none;
+}
+
+/* Button */
+button {
+  margin: 14px 0;
+  padding: 12px 20px;
+  background-color: #06b6d4; /* teal/cyan */
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0f766e; /* darker teal */
+}
+
+/* Notification output */
+pre {
+  background: #f0fdfa; /* very light teal */
+  border: 1px solid #bae6fd;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  margin: 15px auto;
+  overflow-x: auto;
+  color: #065f46; /* dark green text */
+  text-align: left; /* JSON looks better left aligned */
+}
+
+/* Response messages */
+.response-msg {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 5px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.response-msg:has(> :contains("✅")) {
+  color: green;
+}
+
+.response-msg:has(> :contains("❌")) {
+  color: red;
+}
+
+.response-msg:has(> :contains("⚠️")) {
+  color: orange;
+}

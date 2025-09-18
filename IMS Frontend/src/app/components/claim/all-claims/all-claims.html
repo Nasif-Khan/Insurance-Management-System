@@ -1,0 +1,67 @@
+<h2 class="text-center">Get All Claims</h2>
+
+<div class="text-center my-3">
+  <button class="btn claim-btn" (click)="getAllClaims()">Get All Claims</button>
+</div>
+
+@if(errorMessage) {
+  <div  class="alert alert-danger mt-2">
+    {{ errorMessage }}
+  </div>
+}
+
+@if (claims && claims.length > 0) {
+  <table class="table table-bordered custom-table">
+    <thead class="table-primary">
+      <tr>
+        <th scope="col">Claim Id</th>
+        <th scope="col">Claim Amount</th>
+        <th scope="col">Description</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="text-center">Customer</th>
+        <th scope="col" class="text-center">Policy</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for  (claim of claims | paginate: { itemsPerPage: pageSize, currentPage: page }; track claim.claimId) {
+        <tr>
+          <td>{{ claim.claimId }}</td>
+          <td>{{ claim.claimAmount | currency:'INR' }}</td>
+          <td>{{ claim.description | uppercase }}</td>
+          <td>{{ claim.status }}</td>
+
+          <!-- <td>{{ claim.customerId }}</td> -->
+          <!-- <td class="text-center">
+            <a [routerLink]="['/customers/get-customer-by-id', claim.customerId]" class="text-decoration-none">
+              <button class="btn btn-sm customer-btn me-2">View Customer</button>
+            </a>
+          </td>
+          <td class="text-center">
+            <a [routerLink]="['/policies/get-policy', claim.policyId]" class="text-decoration-none">
+              <button class="btn btn-sm policy-btn me-2">View Policy</button>
+            </a>
+          </td> -->
+          <!-- <td>{{ claim.policyId }}</td> -->
+           <!-- Customer -->
+          <td class="text-center">
+            <button class="btn btn-sm customer-btn me-2"
+              (click)="viewCustomer(claim.customerId)">
+              View Customer
+            </button>
+          </td>
+
+          <!-- Policy -->
+          <td class="text-center">
+            <button class="btn btn-sm policy-btn me-2"
+              (click)="viewPolicy(claim.policyId)">
+              View Policy
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+<div class="d-flex justify-content-center mt-3">
+  <pagination-controls (pageChange)="page = $event"></pagination-controls>
+</div>

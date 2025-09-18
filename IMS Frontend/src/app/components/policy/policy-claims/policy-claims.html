@@ -1,0 +1,44 @@
+<div class="container mt-3">
+    <div class="mb-3">
+        <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+            ← Back
+        </a>
+    </div>
+    <h2 class="text-center my-3">Policy Id : {{policyId}} Claims</h2>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Claim Id</th>
+                <th>Customer Id</th>
+                <th>Claim Amount</th>
+                <th>Description</th>
+                <th>Status</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            @for (claim of claims; track claim.claimId) {
+            <tr>
+                <td>{{ claim.claimId }}</td>
+                <td>{{ claim.customerId }}</td>
+                <td>{{ claim.claimAmount}}</td>
+                <td>{{claim.description}}</td>
+               <td class="text-center">
+                    <span 
+                        class="badge px-3 py-2"
+                        [ngClass]="{
+                            'bg-success': claim.status === 'APPROVED',
+                            'bg-warning text-dark': claim.status === 'UNDER_REVIEW',
+                            'bg-danger': claim.status === 'REJECTED',
+                            'bg-primary': claim.status === 'FILED'
+                        }">
+                        {{ claim.status }}
+                    </span>
+                </td>
+                
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

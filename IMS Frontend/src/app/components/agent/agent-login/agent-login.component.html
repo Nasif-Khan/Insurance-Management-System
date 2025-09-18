@@ -1,0 +1,74 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-3">
+
+        <!-- Header -->
+        <div class="card-header bg-primary text-white text-center rounded-top">
+          <h4 class="mb-0">
+            {{ isLoggedIn() ? 'Agent Dashboard' : 'Agent Login' }}
+          </h4>
+        </div>
+
+        <div class="card-body p-4">
+
+          <!-- Login Form -->
+          <form *ngIf="!isLoggedIn()" [formGroup]="agentForm" (ngSubmit)="loginAgent()">
+            <!-- Contact Info -->
+            <div class="mb-3">
+              <label for="contactInfo" class="form-label fw-bold">Contact Info (Email)</label>
+              <input
+                type="email"
+                class="form-control"
+                id="contactInfo"
+                formControlName="contactInfo"
+                placeholder="Enter agent email"
+                (input)="clearError()"
+              />
+              <small class="text-danger" *ngIf="agentForm.get('contactInfo')?.invalid && agentForm.get('contactInfo')?.touched">
+                * Valid email is required
+              </small>
+            </div>
+
+            <!-- Password (readonly) -->
+            <div class="mb-3">
+              <label for="password" class="form-label fw-bold">Password</label>
+              <input type="password" name="password" class="form-control" id="password" formControlName="password"  placeholder="enter password" (input)="clearError()"/>
+              <!-- <small class="text-muted">Default password is 1234</small> -->
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success btn-lg" [disabled]="agentForm.invalid">
+                <i class="bi bi-person-plus-fill me-2"></i> Login Agent
+              </button>
+            </div>
+
+            <!-- Error Message -->
+            <div *ngIf="message && !isLoggedIn()" class="alert alert-danger mt-3 text-center">
+              {{ message }}
+            </div>
+          </form>
+
+          <!-- Logout Section -->
+          <div *ngIf="isLoggedIn()" class="text-center">
+            <button class="btn btn-danger btn-lg mb-3" (click)="logoutAgent()">
+              <i class="bi bi-box-arrow-right me-2"></i> Logout
+            </button>
+
+            <!-- Show agent details -->
+            <div *ngIf="loggedInAgent" class="alert alert-success mt-3">
+              <h6>Welcome {{ loggedInAgent.name }}!</h6>
+              <p><strong>Email:</strong> {{ loggedInAgent.contactInfo }}</p>
+              <p><strong>Agent ID:</strong> {{ loggedInAgent.agentId }}</p>
+            </div>
+          </div>
+
+          
+          
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

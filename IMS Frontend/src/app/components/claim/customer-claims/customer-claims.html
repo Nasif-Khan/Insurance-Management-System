@@ -1,0 +1,48 @@
+<h2 class="text-center">Customer Claims</h2>
+
+<div class="d-flex align-items-end gap-2 my-3 justify-content-center">
+  <div class="form-group mb-0">
+    <input disabled type="number" class="form-control" id="customerId" [(ngModel)]="customerId" style="width: 170px;" placeholder="Enter Customer ID">
+  </div>
+  <button class="btn claim-btn mb-1" (click)="getCustomerClaims(customerId!)">View Claims</button>
+</div>
+
+@if (customerClaims.length === 0 && isLoaded) {
+    <div class="alert alert-danger text-center" role="alert">
+        Customer ID not found or No claims available. Please try again.
+    </div>
+}
+
+@if(customerClaims.length > 0){
+    <h3 class="text-center">Customer Claims</h3>
+    <table class="table table-bordered custom-table">
+        <thead class="table-primary">
+            <tr>
+                <th>Customer</th>
+                <th>Policy ID</th>
+                <th>Amount (₹)</th>
+                <th>Description</th>
+                <th >Status</th>
+                <th>Claim ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (claim of customerClaims; track claim.claimId) {
+            <tr>
+                <td>{{ customerName }}</td>
+                <!-- <td (click)="gotoPolicy(claim.policyId)" style="cursor: pointer;">{{ claim.policyName }}</td> -->
+                <td>{{ claim.policyName | uppercase}}</td>
+                <td>{{ claim.claimAmount }}</td>
+                <td>{{ claim.description | uppercase }}</td>
+                <td>
+                    <span class="badge" [ngClass]="getBadgeClass(claim.status)">
+                        {{ claim.status }}
+                    </span>
+                </td>
+                <td>{{ claim.claimId }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+}

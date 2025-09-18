@@ -1,0 +1,19 @@
+<h3>Delete Customer</h3>
+
+<div class="form-container">
+  <input disabled type="number" placeholder="Enter Customer ID" [(ngModel)]="deleteId" name="deleteId" />
+  <button (click)="loadCustomerById()">Load</button>
+  <button (click)="deleteCustomerById()" [disabled]="!customerDetails">Delete</button>
+
+  <div *ngIf="customerDetails" class="customer-preview">
+    <h4>Customer Details</h4>
+    <p><strong>Name:</strong> {{ customerDetails.name }}</p>
+    <p><strong>Email:</strong> {{ customerDetails.email }}</p>
+    <p><strong>Phone:</strong> {{ customerDetails.phone }}</p>
+    <p><strong>Address:</strong> {{ customerDetails.address }}</p>
+  </div>
+
+  <div *ngIf="message" [ngClass]="{ 'success': !isError, 'error': isError }">
+    {{ message }}
+  </div>
+</div>

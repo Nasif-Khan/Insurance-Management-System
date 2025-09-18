@@ -1,0 +1,60 @@
+<div class="container my-4" *ngIf="isLoggedIn(); else loginMessage">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-danger text-white fw-bold">
+      Remove Assigned Policy
+    </div>
+    <div class="card-body bg-light" *ngIf="loggedInAgent; else noAgent">
+      <form [formGroup]="removeAgentPolicyForm" (ngSubmit)="removeAgentPolicy()">
+        <fieldset>
+          <p class="mb-3"><strong>Agent:</strong> {{ loggedInAgent?.name }} (ID: {{ loggedInAgent?.agentId }})</p>
+
+          <!-- Policy Dropdown -->
+          <div class="mb-3">
+            <label for="policyId" class="form-label fw-semibold">Select Policy to Remove</label>
+            <select 
+              id="policyId" 
+              class="form-select" 
+              formControlName="policyId" 
+              [disabled]="assignedPolicies.length === 0"
+              (change)="clearError()">
+              <option value="" disabled selected *ngIf="assignedPolicies.length === 0">No policies assigned</option>
+              <option *ngFor="let policy of assignedPolicies" [value]="policy.policyId">
+                {{ policy.policyId }} - {{ policy.policyName }}
+              </option>
+            </select>
+            <div class="form-text text-danger" 
+                 *ngIf="removeAgentPolicyForm.get('policyId')?.invalid && removeAgentPolicyForm.get('policyId')?.touched">
+              * Policy is required
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-danger btn-lg" [disabled]="removeAgentPolicyForm.invalid">
+              <i class="bi bi-trash-fill me-2"></i> Remove Policy
+            </button>
+          </div>
+
+          <!-- Message -->
+          <div *ngIf="message" class="alert alert-info mt-4 text-center" role="alert">
+            {{ message }}
+          </div>
+        </fieldset>
+      </form>
+    </div>
+
+    <ng-template #noAgent>
+      <div class="alert alert-warning text-center">
+        Logged-in agent info not found.
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login!!
+    </div>
+  </div>
+</ng-template>

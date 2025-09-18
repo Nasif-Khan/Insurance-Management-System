@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center align-items-center vh-100">
+  <div class="container" style="max-width: 600px;">
+    <div class="mb-3">
+      <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+        ← Back
+      </a>
+    </div>
+
+    <h2>Buy Policy -  CustomerSide</h2>
+
+    <form (ngSubmit)="buyPolicy()" #buyForm="ngForm" class="mt-3">
+
+      <!-- ✅ Policy Dropdown -->
+      <div class="mb-3">
+        <label for="policyId" class="form-label">Select Policy</label>
+        <select id="policyId" class="form-select"
+                [(ngModel)]="policyId" name="policyId" required>
+          <option value="" disabled selected>Select a policy</option>
+          <option *ngFor="let policy of policies" [value]="policy.policyId">
+            {{ policy.policyId }} - {{ policy.policyName }}
+          </option>
+        </select>
+      </div>
+
+      <!-- ✅ Customer Dropdown -->
+      <div class="mb-3">
+        <label for="customerId" class="form-label">Select Customer</label>
+        <select id="customerId" class="form-select"
+                [(ngModel)]="customerId" name="customerId" required>
+          <option value="" disabled selected>Select a customer</option>
+          <option *ngFor="let customer of customers" [value]="customer.customerId">
+            {{ customer.customerId }} - {{ customer.name }}
+          </option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="buyForm.invalid">
+        Buy Policy
+      </button>
+    </form>
+
+    <!-- ✅ Success message -->
+    @if(purchasedPolicy) {
+      <div class="alert alert-success mt-3">
+        Policy <strong>{{ purchasedPolicy.policyName }}</strong> purchased successfully!
+      </div>
+    }
+
+    <!-- ✅ Error message -->
+    @if(errorMessage) {
+      <div class="alert alert-danger mt-3">
+        {{ errorMessage }}
+      </div>
+    }
+  </div>
+</div>

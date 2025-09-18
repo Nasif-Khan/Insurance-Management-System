@@ -1,0 +1,95 @@
+<h2 class="text-center my-3">All Policies</h2>
+
+<!-- Get All Policies button -->
+<div class="text-center mb-3">
+    <button class="btn btn-success" (click)="getAllPolicies()">Get All Policies</button>
+</div>
+
+@if (policies && policies.length > 0) {
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-primary text-center">
+            <tr>
+                <th scope="col">Policy Id</th>
+                <th scope="col">Policy Name</th>
+                <th scope="col">Premium Amount</th>
+                <th scope="col">Coverage Details</th>
+                <th scope="col">Validity (Years)</th>
+                <th scope="col">Assigned Agents</th>
+                <th scope="col">Customers</th>
+                <th scope="col">Claims</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (policy of policies | paginate: {itemsPerPage : itemsPerPage, currentPage : currentPage}; track policy.policyId) {
+            <tr>
+                <th scope="row" class="text-center">{{ policy.policyId }}</th>
+                <td>{{ policy.policyName }}</td>
+                <td>{{ policy.premiumAmount | currency:'INR' }}</td>
+                <td>{{ policy.coverageDetails }}</td>
+                <td class="text-center">{{ policy.validityPeriod }}</td>
+
+                <!-- Assigned Agents -->
+                <td>
+                    @if (policy?.assignedAgentIds?.length ?? 0 > 0) {
+                   <a [routerLink]="['/policies', policy.policyId, 'agents']" class="text-decoration-none">
+          View Agents
+        </a>
+                    } @else {
+                    <span class="text-muted">None</span>
+                    }
+                </td>
+
+                <!-- Customers -->
+                <td>
+                    @if (policy?.customerIds?.length ?? 0 > 0) {
+                   <a [routerLink]="['/policies', policy.policyId, 'customers']" class="text-decoration-none">
+          View Customers
+        </a>
+                    } @else {
+                    <span class="text-muted">None</span>
+                    }
+                </td>
+
+                <!-- Claims -->
+                <td>
+                    @if (policy?.claimIds?.length ?? 0 > 0) {
+                    <a [routerLink]="['/policies', policy.policyId, 'claims']" class="text-decoration-none">
+          View Claims
+        </a>
+                    } @else {
+                    <span class="text-muted">None</span>
+                    }
+                </td>
+
+                <!-- Actions -->
+                <td class="text-center">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-success me-2" (click)="viewPolicy(policy.policyId)">
+                            View
+                        </button>
+                        <button class="btn btn-sm btn-primary me-2" (click)="editPolicy(policy.policyId)">
+                            Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger" (click)="deletePolicy(policy.policyId)">
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-center mt-3">
+  <pagination-controls
+    (pageChange)="currentPage = $event"
+    previousLabel="Prev"
+    nextLabel="Next">
+  </pagination-controls>
+</div>
+
+</div>
+} @else {
+<div class="alert alert-info text-center">No policies found. Click "Get All Policies" to load data.</div>
+}

@@ -1,0 +1,22 @@
+IMS Backend/logs/
+IMS Backend/**/src/main/resources/
+IMS Backend/**/.mvn
+
+IMS Frontend/node_modules/
+IMS Frontend/dist/
+IMS Frontend/.angular/
+IMS Frontend/.env
+IMS Frontend/.env.*
+IMS Frontend/.vscode/
+IMS Frontend/.idea/
+IMS Frontend/.DS_Store
+IMS Frontend/npm-debug.log*
+IMS Frontend/yarn-debug.log*
+IMS Frontend/yarn-error.log*
+IMS Frontend/package-lock.json
+IMS Frontend/.sass-cache/
+IMS Frontend/.nyc_output/
+IMS Frontend/coverage/
+IMS Frontend/tmp/
+IMS Frontend/.cache/
+IMS Frontend/.eslintcache

@@ -1,0 +1,83 @@
+/* Container styling */
+.customer-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 0;
+  margin: 0;
+}
+
+/* Navbar base */
+nav {
+  background-color: #f0f0f5; /* light gray with a touch of depth */
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08); /* slightly stronger shadow */
+}
+
+/* Navbar links */
+nav a {
+  color: #444; /* darker text */
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Active link */
+nav a.active {
+  background-color: #d6e4ff; /* soft blue highlight */
+  color: #1a3d7c;
+  font-weight: 600;
+}
+
+/* Hover effect */
+nav a:hover {
+  background-color: #e4e4ea; /* slightly darker gray */
+  color: #000;
+}
+
+/* Responsive (stack on small screens) */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  nav a {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* horizontally center */
+  text-align: center;  /* center text inside */
+  margin-top: 20px;
+}
+
+.success {
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.button-container {
+  margin-bottom: 15px;
+}
+
+

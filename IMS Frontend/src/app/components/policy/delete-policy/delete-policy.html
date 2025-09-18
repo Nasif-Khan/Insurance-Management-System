@@ -1,0 +1,61 @@
+<div *ngIf="isLoggedIn(); else loginMessage">
+  <div class="container card shadow-lg p-4 w-100" style="max-width: 600px;">
+     <div class="mb-3">
+        <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+            ← Back
+        </a>
+    </div>
+    <h2 class="text-center mb-4">Delete Policy</h2>
+
+    <!-- Enter Policy ID -->
+    <div class="row mb-3">
+      <div class="col-md-8 col-12 mb-2 mb-md-0">
+        <input
+          disabled=""
+          type="number"
+          class="form-control"
+          placeholder="Enter Policy ID"
+          [(ngModel)]="policyId"
+          name="policyId"
+        />
+      </div>
+      <div class="col-md-4 col-12">
+        <button class="btn btn-primary w-100" (click)="loadPolicy()">Load Policy</button>
+      </div>
+    </div>
+
+     @if (errorMessage) {
+        <div class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (successMessage) {
+        <div class="alert alert-success">
+          {{ successMessage }}
+        </div>
+      }
+
+    <form *ngIf="policy" (ngSubmit)="onSubmit(policyForm)" #policyForm="ngForm" class="row g-3">
+      <div class="policy-container text-center">
+        <p><strong>Policy Id:</strong> {{ policy.policyId }}</p>
+        <p><strong>Policy Name:</strong> {{ policy.policyName }}</p>
+        <p><strong>Coverage Details:</strong> {{ policy.coverageDetails }}</p>
+        <p><strong>Premium Amount:</strong> {{ policy.premiumAmount }}</p>
+        <p><strong>Validity Period:</strong> {{ policy.validityPeriod }}</p>
+      </div>
+
+      <div class="col-12 d-grid">
+        <button type="submit" class="btn btn-danger btn-lg">Delete Policy</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login as Agent!!
+    </div>
+  </div>
+</ng-template>

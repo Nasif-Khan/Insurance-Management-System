@@ -1,0 +1,6 @@
+<h3>Claim Policy</h3>
+<input type="number" placeholder="Customer ID" [(ngModel)]="claimCustomerId" />
+<input type="number" placeholder="Policy ID" [(ngModel)]="claimPolicyId" />
+<input type="text" placeholder="Description" [(ngModel)]="claimData.description" />
+<input type="number" placeholder="Amount" [(ngModel)]="claimData.amount" />
+<button (click)="claimPolicy()">File Claim</button>

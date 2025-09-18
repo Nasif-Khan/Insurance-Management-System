@@ -1,0 +1,31 @@
+<div class="container mt-3">
+    <div class="mb-3">
+        <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+            ← Back
+        </a>
+    </div>
+    <h2 class="text-center my-3">Purchased Customers</h2>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Customer Id</th>
+                <th>Customer Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (customer of customers; track customer.customerId) {
+            <tr>
+                <td>{{ customer.customerId }}</td>
+                <td>{{ customer.name }}</td>
+                <td>{{ customer.email}}</td>
+                <td>{{customer.phone}}</td>
+                <td>{{customer.address}}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

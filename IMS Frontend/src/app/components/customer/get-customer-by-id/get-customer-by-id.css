@@ -1,0 +1,84 @@
+/* Wrapper to center all content */
+.customer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* Horizontal center */
+  justify-content: center; /* Vertical center if needed */
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Customer Card */
+.customer-card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  border-left: 6px solid #007bff;
+  text-align: left; /* Keep card content aligned properly */
+}
+
+/* Card Headings */
+.customer-card h4 {
+  margin-bottom: 10px;
+  color: #007bff;
+  text-align: center;
+}
+
+.customer-card h5 {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+
+/* Lists inside the card */
+.customer-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 8px 0;
+}
+
+.customer-card ul li {
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  font-size: 14px;
+  color: #555;
+  transition: background-color 0.2s;
+}
+
+.customer-card ul li:hover {
+  background-color: #e9ecef;
+}
+
+/* Input & Button adjustments */
+.customer-container input[type="number"] {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-right: 10px;
+  width: 100%;
+  max-width: 220px;
+  box-sizing: border-box;
+}
+
+
+/* button {
+  padding: 8px 14px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #0056b3;
+} */

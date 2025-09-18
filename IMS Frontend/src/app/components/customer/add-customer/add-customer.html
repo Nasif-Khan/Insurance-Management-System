@@ -1,0 +1,13 @@
+<h2>Add Customer</h2>
+
+<form #customerForm="ngForm" (ngSubmit)="addCustomer()">
+  <input type="text" placeholder="Name" [(ngModel)]="customer.name" name="name" required />
+  <input type="email" placeholder="Email" [(ngModel)]="customer.email" name="email" required />
+  <input type="text" placeholder="Phone" [(ngModel)]="customer.phone" name="phone" required />
+  <input type="text" placeholder="Address" [(ngModel)]="customer.address" name="address" required />
+  <button type="submit">Add Customer</button>
+
+  <div *ngIf="message" [ngClass]="{ 'success': !isError, 'error': isError }">
+    {{ message }}
+  </div>
+</form>

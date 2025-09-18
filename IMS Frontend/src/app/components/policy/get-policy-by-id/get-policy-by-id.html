@@ -1,0 +1,34 @@
+<!-- <div class="d-flex justify-content-center align-items-center vh-100"> -->
+<div>
+  <div class="container" style="max-width: 600px;">
+    <div class="mb-3">
+        <a class="btn btn-outline-secondary" routerLink="/policies/all-policies">
+            ← Back
+        </a>
+    </div>
+  <h2>View Policy</h2>
+
+  <div class="input-group mb-3">
+    <input type="number" class="form-control" placeholder="Enter Policy ID"
+           [(ngModel)]="policyId"  />
+    <button class="btn btn-primary" (click)="getPolicy()">Search</button>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  }
+
+  @if (policy) {
+    <div class="card mt-3">
+      <div class="card-header bg-primary text-white">
+        Policy Details
+      </div>
+      <div class="card-body">
+        <p><strong>ID:</strong> {{ policy.policyId }}</p>
+        <p><strong>Name:</strong> {{ policy.policyName }}</p>
+        <p><strong>Premium:</strong> {{ policy.premiumAmount }}</p>
+        <p><strong>Coverage:</strong> {{ policy.coverageDetails }}</p>
+        <p><strong>Validity:</strong> {{ policy.validityPeriod }} years</p>
+      </div>
+    </div>
+  }

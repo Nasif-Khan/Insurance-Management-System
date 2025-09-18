@@ -1,0 +1,18 @@
+<div class="update-container">
+  <h3>Update Customer</h3>
+
+  <div *ngIf="message" [ngClass]="{ 'success': !isError, 'error': isError }">
+    {{ message }}
+  </div>
+
+  <input disabled="" type="number" placeholder="Customer ID" [(ngModel)]="updateCustomerId" name="updateCustomerId" />
+  <button (click)="loadCustomerById()">Load</button>
+  <br><br>
+
+  <input type="text" placeholder="Name" [(ngModel)]="updatedCustomer.name" name="updatedName" />
+  <input type="email" placeholder="Email" [(ngModel)]="updatedCustomer.email" name="updatedEmail" />
+  <input type="text" placeholder="Phone" [(ngModel)]="updatedCustomer.phone" name="updatedPhone" />
+  <input type="text" placeholder="Address" [(ngModel)]="updatedCustomer.address" name="updatedAddress" />
+
+  <button (click)="updateCustomerById()">Update Customer</button>
+</div>

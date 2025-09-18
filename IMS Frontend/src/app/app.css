@@ -1,0 +1,6 @@
+.app {
+  background-color: #a3dee6;
+  min-height: 100%;   /* grow with content */
+  min-height: 100vh;  /* also ensure full screen height */
+}
+

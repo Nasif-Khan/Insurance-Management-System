@@ -1,0 +1,56 @@
+<nav class="navbar navbar-expand-lg navbar-dark mb-4 shadow-sm" style="background-color: #0a4275;">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4">Policy Management</a>
+
+    <!-- Toggler for mobile -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavPolicy"
+      aria-controls="navbarNavPolicy"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarNavPolicy">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/policies" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            All Policies
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="get-policy" routerLinkActive="active">View Policy</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="buy-policy" routerLinkActive="active">Buy Policy</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="create-policy" routerLinkActive="active">Create Policy</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="update-policy" routerLinkActive="active">Update Policy</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="delete-policy" routerLinkActive="active">Delete Policy</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Router outlet for child routes -->
+<!-- <router-outlet></router-outlet> -->

@@ -1,0 +1,35 @@
+<form class="container p-4" *ngIf="isLoggedIn(); else loginMessage">
+
+  <!-- Agent Details Card -->
+  <div *ngIf="loggedInAgent" class="card shadow-sm border-0 mb-3">
+    <div class="card-header bg-primary text-white fw-bold">
+      Agent Details
+    </div>
+    <div class="card-body">
+      <p class="mb-2"><strong>Agent Id:</strong> {{loggedInAgent.agentId}}</p>
+      <p class="mb-2"><strong>Name:</strong> {{ loggedInAgent.name }}</p>
+      <p class="mb-2"><strong>Contact Info:</strong> {{ loggedInAgent.contactInfo }}</p>
+      <p class="mb-0"><strong>Assigned Policies:</strong> {{ loggedInAgent.assignedPolicies.length }}</p>
+    </div>
+  </div>
+
+  <!-- Delete Button -->
+  <div class="d-flex gap-2 mb-4" *ngIf="loggedInAgent">
+    <button type="button" class="btn btn-danger shadow-sm" (click)="deleteLoggedInAgent()">
+      <i class="bi bi-trash"></i> Delete My Account
+    </button>
+  </div>
+
+  <!-- Deleted or info message -->
+  <div *ngIf="!loggedInAgent && message" class="alert alert-info shadow-sm">
+    {{message}}
+  </div>
+</form>
+
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login!!
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,69 @@
+<div class="container my-4" *ngIf="isLoggedIn(); else loginMessage">
+  <div class="card shadow-sm border-0">
+    <!-- Card Header -->
+    <div class="card-header bg-success text-white fw-bold">
+      <i class="bi bi-person-plus-fill me-2"></i> Assign Agent Policy
+    </div>
+
+    <!-- Card Body -->
+    <div class="card-body bg-light">
+      <form [formGroup]="assignAgentPolicyForm" (ngSubmit)="assignAgentPolicy()">
+        <fieldset>
+
+          <!-- Display logged-in agent info -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Logged-in Agent</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              [value]="loggedInAgent?.name + ' (' + loggedInAgent?.agentId + ')'" 
+              readonly>
+          </div>
+
+          <!-- Policy Dropdown -->
+          <div class="mb-3">
+            <label for="policyId" class="form-label fw-semibold">Select Policy</label>
+            <select 
+              id="policyId" 
+              class="form-select" 
+              formControlName="policyId" 
+              (change)="clearError()">
+              <option value="" disabled selected>Select a policy...</option>
+              <option *ngFor="let policy of policies" [value]="policy.policyId">
+                {{policy.policyId}} - {{policy.policyName}}
+              </option>
+            </select>
+            <div class="form-text text-danger" 
+                 *ngIf="assignAgentPolicyForm.get('policyId')?.invalid && assignAgentPolicyForm.get('policyId')?.touched">
+              * Policy is required
+            </div>
+          </div>
+
+          <!-- Submit button -->
+          <div class="d-grid">
+            <button 
+              type="submit" 
+              class="btn btn-success btn-lg" 
+              [disabled]="assignAgentPolicyForm.invalid">
+              <i class="bi bi-check-circle-fill me-2"></i> Assign Agent Policy
+            </button>
+          </div>
+
+          <!-- Message -->
+          <div *ngIf="message" class="alert alert-info mt-4 text-center" role="alert">
+            {{ message }}
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Template for login message -->
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login!!
+    </div>
+  </div>
+</ng-template>

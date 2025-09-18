@@ -1,0 +1,53 @@
+<div class="container mt-5" *ngIf="isLoggedIn(); else loginMessage">
+
+  <!-- Get Agents Button -->
+  <div class="text-center mb-4">
+    <button class="btn btn-primary btn-lg shadow-sm" (click)="getAllAgents()">
+      Get All Agents
+    </button>
+  </div>
+
+  <!-- Agents Cards with Pagination -->
+  <div class="row g-4">
+    <div *ngFor="let agent of agents | paginate: { itemsPerPage: itemsPerPage, currentPage: p }" class="col-md-6 col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-primary text-white fw-bold">
+          Agent ID: {{ agent.agentId }}
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">{{ agent.name }}</h5>
+          <p class="card-text"><strong>Contact:</strong> {{ agent.contactInfo }}</p>
+
+          <label class="form-label"><strong>Assigned Policies:</strong></label>
+          <select class="form-select form-select-sm" multiple readonly>
+            <option *ngFor="let policy of agent.assignedPolicies">
+              {{ policy.policyId }} | {{ policy.policyName }}
+            </option>
+            <option *ngIf="!agent.assignedPolicies || agent.assignedPolicies.length === 0" disabled>
+              None
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-center mt-4">
+    <pagination-controls (pageChange)="p = $event" ></pagination-controls>
+  </div>
+
+  <!-- No Agents Message -->
+  <div *ngIf="agents && agents.length === 0" class="alert alert-info text-center mt-4">
+    No agents found. Click "Get All Agents" to load.
+  </div>
+
+</div>
+
+<ng-template #loginMessage>
+  <div class="container mt-4">
+    <div class="alert alert-warning text-center shadow-sm">
+      Please login!!
+    </div>
+  </div>
+</ng-template>

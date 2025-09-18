@@ -1,0 +1,66 @@
+<nav class="navbar navbar-expand-lg navbar-dark  mb-4 shadow-sm" style="background-color: #0a4275;">
+  <div class="container-fluid">
+    
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4">Agent Management</a>
+
+    <!-- Toggler for mobile -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAgents"
+      aria-controls="navbarNavAgents"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarNavAgents">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item" *ngIf="loggedin()">
+          <a class="nav-link" routerLink="agent-login" routerLinkActive="active">Logout</a>
+        </li>
+        <li class="nav-item" *ngIf="!loggedin()">
+          <a class="nav-link" routerLink="agent-login" routerLinkActive="active">Login</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="get-agent" routerLinkActive="active">Get Agent</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" *ngIf="!loggedin()" routerLink="create-agent" routerLinkActive="active">Create Agent</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="delete-agent" routerLinkActive="active">Delete Agent</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="update-agent" routerLinkActive="active">Update Agent</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="assign-agent-policy" routerLinkActive="active">Assign Policy</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="remove-agent-policy" routerLinkActive="active">Remove Policy</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="agent-update-claim" routerLinkActive="active">Update Claim</a>
+        </li>
+
+    
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Router outlet for child routes -->
+<!-- <router-outlet></router-outlet> -->
